@@ -276,7 +276,18 @@
     invitationUrl.searchParams.set("guest", guest.name);
     invitationUrl.searchParams.set("guests", String(guest.party));
 
-    return `Seja bem-vindo(a) ao nosso casamento, ${guest.name}! Aproveite ao máximo a festa e faça fotos com os noivos, porque o momento é único.\n\nO seu convite personalizado: ${invitationUrl.href}`;
+    return `🤍 CONVITE OFICIAL DE CASAMENTO 💍
+
+${guest.name}
+
+Este convite é pessoal e intransmissível e contém os nomes dos convidados previamente confirmados, destinando-se à sua identificação e controlo de acesso à entrada do evento.
+
+Convite: ${invitationUrl.href}
+
+Pedimos, por gentileza, que guardem o convite e o tenham consigo no dia do casamento, uma vez que a sua apresentação será obrigatória para o acesso ao evento.
+
+Com carinho,
+Aníbal & Tílcia 🤍`;
   }
 
   async function copyInvitation(guest, button) {
