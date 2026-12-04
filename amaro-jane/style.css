@@ -1199,7 +1199,7 @@ p {
 }
 
 .btn--solid:hover {
-  background: #6F6D35;
+  background: #46533E;
 }
 
 .btn svg {
@@ -1755,6 +1755,36 @@ p {
 .countdown__digit {
   display: block;
   animation: digit-drop .55s cubic-bezier(.2, .8, .2, 1);
+}
+
+.event-time {
+  display: inline-block;
+  min-width: 96px;
+  justify-content: center;
+  padding: 2px 8px 5px;
+  border-bottom: 2px solid var(--olive);
+  color: var(--olive-deep);
+  background: transparent;
+  font-family: var(--f-display);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .02em;
+}
+
+.story {
+  padding-top: 68px;
+  padding-bottom: 72px;
+}
+
+.story__label {
+  font-size: 24px;
+  letter-spacing: .34em;
+}
+
+.story__quote {
+  margin: 0;
+  padding: 24px 26px;
 }
 
 /* ----- Confirmação ----- */
