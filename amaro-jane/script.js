@@ -576,7 +576,7 @@ const Motion = (() => {
     // Encerramento
     tag(".closing__line", "grow");
     tag(
-      ".closing__day, .closing__date, .closing__place, .closing__note",
+      ".closing__day, .closing__date, .closing__message, .closing__place, .closing__note",
       "reveal",
       { delay: 0.5, step: 0.15 },
     );
