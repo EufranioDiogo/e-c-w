@@ -136,7 +136,7 @@ p {
   flex-direction: column;
   align-items: center;
   transition: opacity .6s ease, transform .8s ease;
-  left: 4%;
+  /**left: 4%;*/
 }
 
 .cover__kicker,
@@ -1758,18 +1758,21 @@ p {
 }
 
 .event-time {
-  display: inline-block;
-  min-width: 96px;
+  display: inline-flex;
+  min-width: 108px;
   justify-content: center;
-  padding: 2px 8px 5px;
-  border-bottom: 2px solid var(--olive);
-  color: var(--olive-deep);
-  background: transparent;
+  align-items: center;
+  padding: 6px 18px;
+  border: 1px solid var(--olive);
+  border-radius: 999px;
+  background: var(--olive-deep);
+  color: var(--paper);
   font-family: var(--f-display);
-  font-size: 29px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: .02em;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  box-shadow: 0 3px 10px rgba(80, 77, 43, .14);
 }
 
 .story {
