@@ -730,8 +730,8 @@ p {
 }
 
 .event-details__icon {
-  width: 58px;
-  height: 58px;
+  width: 72px;
+  height: 72px;
   margin: 0 auto 10px;
   border: 1px solid #d7d5bf;
   border-radius: 50%;
@@ -829,7 +829,8 @@ p {
 }
 
 .dress-code__guide {
-  display: grid;
+  display: flex !important;
+  flex-direction: column !important;
   gap: 10px;
 }
 
@@ -849,11 +850,12 @@ p {
 }
 
 .dress-code__swatches {
-  display: flex;
+  display: flex !important;
   justify-content: center;
   align-items: center;
   gap: 7px;
   min-height: 44px;
+  flex-direction: row !important;
 }
 
 .dress-swatch {
