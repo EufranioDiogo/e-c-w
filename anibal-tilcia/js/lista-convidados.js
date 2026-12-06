@@ -20,6 +20,7 @@
     { name: "Amadeu Afonso e Esposa", party: 2 },
     { name: "Amadeu Gabriel e Esposa", party: 2 },
     { name: "Amancio e Esposa", party: 2 },
+    { name: "Amélia e Esposo", party: 2 },
     { name: "Amaro e Jane", party: 2 },
     { name: "Amiel da Rosa", party: 1 },
     { name: "Amilcar e Esposa", party: 2 },
