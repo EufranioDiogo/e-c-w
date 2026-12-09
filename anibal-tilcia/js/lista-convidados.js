@@ -178,7 +178,7 @@
     { name: "Nickson e esposa", party: 2 },
     { name: "Nickson Pinto e Esposa", party: 2 },
     { name: "Nila e Acompanhante", party: 2 },
-    { name: "Nininha e Esposo", party: 2 },
+    { name: "Aninhas e Acompanhante", party: 2 },
     { name: "Noémia Mazele e Yara mazele", party: 2 },
     { name: "Nuno Pina", party: 1 },
     { name: "Odserene Patrícia Saraiva Diomar", party: 0 },
