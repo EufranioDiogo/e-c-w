@@ -8,11 +8,23 @@
 
 /* Coração no selo (estava vazio) */
 
-/* Convidado personalizado na capa */
-.cover__guest{
-  font-family:var(--f-vibes);font-size:clamp(26px,7vw,34px);
-  color:var(--olive-deep);margin:0 0 .6rem;
-  animation:rise-in 1s cubic-bezier(.2,.7,.2,1) .15s both;
+/* Saudação personalizada no convite */
+.hero__guest{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  margin:12px 0 0;color:var(--olive-deep);text-align:center;
+}
+.hero__guest[hidden],.hero__guest [hidden]{display:none}
+.hero__guest-label{
+  margin:0;font-family:var(--f-body);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--olive-text);
+}
+.hero__guest-names{
+  margin:0;font-family:var(--f-vibes);font-size:clamp(28px,7vw,38px);
+  line-height:1.15;
+}
+.hero__guest-table{
+  margin:0;color:var(--olive-deep);font-family:var(--f-display);
+  font-size:15px;letter-spacing:.04em;
 }
 
 /* O momento principal: o nome dos noivos "escrito" a tinta ao abrir */

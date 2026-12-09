@@ -17,13 +17,34 @@
   const say = (m) => { toast.textContent = m; toast.classList.add("is-on");
     clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("is-on"), 2600); };
 
-  /* 1. Convite personalizado: ?c=Maria%20e%20família */
-  const guest = (new URLSearchParams(location.search).get("c") || "").trim().slice(0, 60);
-  if (guest) {
-    const p = document.createElement("p");
-    p.className = "cover__guest"; p.textContent = "Para " + guest;
-    $(".cover__content").prepend(p);
-    const n = $("#guestName"); if (n) n.value = guest;
+  /* 1. Personalized links use ?g=<encoded-name>; legacy ?c= links still work. */
+  const params = new URLSearchParams(location.search);
+  const guestToken = params.get("g");
+  let guests = params.getAll("c").map((name) => name.trim()).filter(Boolean).join(", ");
+  if (guestToken) {
+    const base64 = guestToken.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const bytes = Uint8Array.from(atob(padded), (character) =>
+      character.charCodeAt(0),
+    );
+    guests = new TextDecoder().decode(bytes);
+  }
+  guests = guests.trim().slice(0, 120);
+  const partySize = Number.parseInt(params.get("guests"), 10);
+  const table = (params.get("mesa") || "").trim().slice(0, 40);
+  if (guests) {
+    $("#heroGuestName").textContent = guests;
+    const n = $("#guestName"); if (n) n.value = guests;
+  } else {
+    $("#heroGuestLabel").hidden = true;
+    $("#heroGuestName").hidden = true;
+  }
+  if (table) {
+    $("#heroTableName").textContent = table;
+    $("#heroTable").hidden = false;
+  }
+  if (guests || table) {
+    $("#heroGuest").hidden = false;
   }
   $("#openBtn").addEventListener("click", () => navigator.vibrate?.(14));
 
@@ -57,23 +78,32 @@
     '<button class="btn btn--solid" id="addIcs" type="button">Adicionar ao calendário</button>' +
     '<a class="btn btn--ghost" id="addGoogle" target="_blank" rel="noopener">Google Agenda</a>';
   const cd = $("#countdownDone"); cd?.after(box);*/
-  $("#addGoogle").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-    "&text=" + encodeURIComponent(EVENT.title) + "&dates=" + EVENT.date + "/" + EVENT.next +
-    "&location=" + encodeURIComponent(EVENT.place) + "&details=" + encodeURIComponent(EVENT.desc);
-  $("#addIcs").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([ics()], { type: "text/calendar" }));
-    a.download = "casamento-Amaro-e-Jane.ics"; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    say("Data guardada no seu calendário");
-  });
-  $("#shareBtn").addEventListener("click", async () => {
-    const url = location.origin + location.pathname;
-    try {
-      if (navigator.share) await navigator.share({ title: document.title, text: "O nosso casamento: Amaro & Jane · 26 de dezembro de 2026", url });
-      else { await navigator.clipboard.writeText(url); say("Ligação copiada"); }
-    } catch {}
-  });
+  const googleButton = $("#addGoogle");
+  if (googleButton) {
+    googleButton.href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(EVENT.title) + "&dates=" + EVENT.date + "/" + EVENT.next +
+      "&location=" + encodeURIComponent(EVENT.place) + "&details=" + encodeURIComponent(EVENT.desc);
+  }
+  const calendarButton = $("#addIcs");
+  if (calendarButton) {
+    calendarButton.addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ics()], { type: "text/calendar" }));
+      a.download = "casamento-Amaro-e-Jane.ics"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      say("Data guardada no seu calendário");
+    });
+  }
+  const shareButton = $("#shareBtn");
+  if (shareButton) {
+    shareButton.addEventListener("click", async () => {
+      const url = location.origin + location.pathname;
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, text: "O nosso casamento: Amaro & Jane · 26 de dezembro de 2026", url });
+        else { await navigator.clipboard.writeText(url); say("Ligação copiada"); }
+      } catch {}
+    });
+  }
 
   /* 4. Nº de pessoas no RSVP (entra na mensagem de WhatsApp) */
   const form = $("#rsvpForm"), area = $("#guestMsg");
@@ -87,8 +117,9 @@
       '<button type="button" aria-label="Mais uma pessoa">+</button></div>';
     $(".choice", form).after(row);
     const out = $(".party__n", row), [minus, plus] = row.querySelectorAll("button");
-    let n = 1;
+    let n = partySize === 2 ? 2 : 1;
     const set = (v) => { n = Math.max(1, Math.min(2, v)); out.textContent = n; };
+    out.textContent = n;
     minus.onclick = () => set(n - 1); plus.onclick = () => set(n + 1);
     // capture: corre antes do handler original e acrescenta a contagem à mensagem
     form.addEventListener("submit", () => {
