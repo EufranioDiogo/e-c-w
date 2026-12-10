@@ -22,16 +22,47 @@
   const guestToken = params.get("g");
   let guests = params.getAll("c").map((name) => name.trim()).filter(Boolean).join(", ");
   if (guestToken) {
-    const base64 = guestToken.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
-    const bytes = Uint8Array.from(atob(padded), (character) =>
-      character.charCodeAt(0),
-    );
-    guests = new TextDecoder().decode(bytes);
+    try {
+      const base64 = guestToken.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+      const bytes = Uint8Array.from(atob(padded), (character) =>
+        character.charCodeAt(0),
+      );
+      guests = new TextDecoder().decode(bytes);
+    } catch (error) {
+      console.error("Não foi possível ler o nome deste convite.", error);
+      guests = "";
+    }
   }
   guests = guests.trim().slice(0, 120);
   const partySize = Number.parseInt(params.get("guests"), 10);
   const table = (params.get("mesa") || "").trim().slice(0, 40);
+
+  const confirmedGuest = window.AMARO_JANE_GUESTS?.find(
+    (guest) => guest.name === guests,
+  );
+  if (confirmedGuest?.confirmed === true) {
+    document.getElementById("checkinGuestName").textContent =
+      confirmedGuest.name;
+    document.getElementById("checkinParty").textContent =
+      `Este convite é válido para ${confirmedGuest.party} ${
+        confirmedGuest.party === 1 ? "pessoa" : "pessoas"
+      }.`;
+    const confirmedTable = confirmedGuest.table;
+    if (confirmedTable) {
+      const tableElement = document.getElementById("checkinTable");
+      tableElement.textContent = confirmedTable;
+      tableElement.hidden = false;
+    }
+    document.getElementById("cover").hidden = true;
+    document.getElementById("invite").hidden = true;
+    document.getElementById("checkinInvite").hidden = false;
+    document.getElementById("musicBtn").hidden = true;
+    document.body.classList.remove("is-locked");
+    document.title = `Convite oficial para ${confirmedGuest.name} · Amaro & Jane`;
+    return;
+  }
+
   if (guests) {
     $("#heroGuestName").textContent = guests;
     const n = $("#guestName"); if (n) n.value = guests;

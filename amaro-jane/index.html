@@ -26,8 +26,83 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="extras.css" />
+    <link rel="stylesheet" href="checkin.css" />
   </head>
   <body>
+    <main class="checkin" id="checkinInvite" hidden>
+      <article class="checkin__card">
+        <header class="checkin__identity">
+          <div class="checkin__monogram" aria-label="Amaro e Jane">
+            <img src="./resources/images/orla_floral_oliva.png" alt="" />
+            <span>A <i>&amp;</i> J</span>
+          </div>
+          <img
+            class="checkin__couple-art"
+            src="images/casal-silhueta.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <p class="checkin__eyebrow">Com alegria no coração</p>
+          <p class="checkin__welcome">Seja bem-vindo(a),</p>
+          <h1 class="checkin__guest" id="checkinGuestName"></h1>
+          <p class="checkin__couple">Amaro <span>&amp;</span> Jane</p>
+          <p class="checkin__date">26 de Dezembro <span>·</span> 2026</p>
+          <p class="checkin__party" id="checkinParty"></p>
+          <p class="checkin__table" id="checkinTable" hidden></p>
+        </header>
+
+        <section class="checkin__events" aria-labelledby="checkinEventsTitle">
+          <p class="checkin__section-kicker">Guarde estes detalhes</p>
+          <h2 id="checkinEventsTitle">Informações do dia</h2>
+          <div class="checkin__event-grid">
+            <article class="checkin__event">
+              <p class="checkin__event-time">16h00</p>
+              <h3>Cerimónia Civil</h3>
+              <p class="checkin__location">Salão de Festas Jacicle</p>
+              <div class="checkin__dress-code">
+                <h4>Dress code · uso obrigatório</h4>
+                <div class="checkin__colour-tags">
+                  <span class="checkin__colour-tag checkin__colour-tag--white">Branco</span>
+                  <span class="checkin__colour-tag checkin__colour-tag--green">Verde</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="checkin__event">
+              <p class="checkin__event-time">20h00</p>
+              <h3>Jantar Intimista</h3>
+              <p class="checkin__location">Salão de Festas Jacicle</p>
+              <div class="checkin__dress-code">
+                <h4>Dress code · traje de gala</h4>
+                <div class="checkin__dress-notes">
+                  <p><strong>Mulheres:</strong> evitar branco e creme.</p>
+                  <p><strong>Homens:</strong> preferir tons escuros e evitar tons claros.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <a
+            class="checkin__map-link"
+            href="https://maps.app.goo.gl/ck5hRyfiE2Jizm177"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s7-7.1 7-13a7 7 0 1 0-14 0c0 5.9 7 13 7 13Z"></path>
+              <circle cx="12" cy="9" r="2.4"></circle>
+            </svg>
+            Ver localização no mapa
+          </a>
+        </section>
+
+        <p class="checkin__closing">
+          Este convite confirma a sua presença. Apresente-o à entrada para
+          facilitar o check-in. Será uma alegria celebrar consigo!
+        </p>
+      </article>
+      <p class="checkin__note">Um dia para celebrar o amor</p>
+    </main>
+
     <!-- ============ CAPA ============ -->
     <div class="cover" id="cover">
       <div class="cover__half cover__half--left" aria-hidden="true"></div>
@@ -587,6 +662,7 @@
       </svg>
     </button>
 
+    <script src="js/lista-convidados.js"></script>
     <script src="script.js"></script>
     <script src="extras.js"></script>
   </body>

@@ -1,31 +1,34 @@
 (() => {
   "use strict";
 
+  // Use messageType: "amaro-parents" or "jane-parents" for the parents' invite.
+  // Replace Jane's parent-name placeholders below before assigning that type.
+  // Set confirmed: true for a yes reply; use rsvpStatus: "declined" for a no.
   // Add a table property (for example, "Mesa 1") when seating is assigned.
-  const guests = [
-    { name: "Silva Paulo e Esposa", party: 2 },
-    { name: "Leão Afonso e Esposa", party: 2 },
-    { name: "Afonso Paca e Esposa", party: 2 },
+  window.AMARO_JANE_GUESTS = [
+    { name: "Silva Paulo e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Leão Afonso e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Afonso Paca e Esposa", party: 2, messageType: "amaro-parents" },
     { name: "Paiva Lutumba e Esposa", party: 2 },
-    { name: "Marta David", party: 1 },
+    { name: "Marta David", party: 1, messageType: "amaro-parents" },
     { name: "Paulo e Esposa", party: 2 },
-    { name: "Anastácio e Esposa", party: 2 },
+    { name: "Anastácio e Esposa", party: 2, confirmed: true },
     { name: "Engracia e Mafuta", party: 2 },
     { name: "Alegriano Lelé", party: 1 },
-    { name: "Fernando Túbila e Esposa", party: 2 },
-    { name: "Carlito Kinanga e Esposa", party: 2 },
-    { name: "António Kololo e Esposa", party: 2 },
-    { name: "Castro Kembila e Esposa", party: 2 },
-    { name: "José Samuel e Esposa", party: 2 },
-    { name: "Jeremias Bernardo", party: 1 },
-    { name: "André Sanda e Esposa", party: 2 },
-    { name: "David Quissamba e Esposa", party: 2 },
-    { name: "Pedro Francisco e Esposa", party: 2 },
-    { name: "Paulo Adriano e Esposa", party: 2 },
-    { name: "Mário Bento e Esposa", party: 2 },
-    { name: "Tomás Lutchamissa", party: 1 },
-    { name: "Manuel Tomás", party: 1 },
-    { name: "Marcolino Mabanda", party: 1 },
+    { name: "Fernando Túbila e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Carlito Kinanga e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "António Kololo e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Castro Kembila e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "José Samuel e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Jeremias Bernardo", party: 1, messageType: "amaro-parents" },
+    { name: "André Sanda e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "David Quissamba e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Pedro Francisco e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Paulo Adriano e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Mário Bento e Esposa", party: 2, messageType: "amaro-parents" },
+    { name: "Tomás Lutchamissa", party: 1, messageType: "amaro-parents" },
+    { name: "Manuel Tomás", party: 1, messageType: "amaro-parents" },
+    { name: "Marcolino Mabanda", party: 1, messageType: "amaro-parents" },
     { name: "Malaquias e esposa", party: 2 },
     { name: "Ângela e Maria de Fátima", party: 2 },
     { name: "Carlito e esposa", party: 2 },
@@ -58,7 +61,7 @@
     { name: "Amélia e Santa", party: 2 },
     { name: "Fatô e Gia", party: 2 },
     { name: "Márcio", party: 1 },
-    { name: "Hermifânia", party: 1 },
+    { name: "Hermifânia", party: 1, confirmed: true },
     { name: "Tílcia e Esposo", party: 2 },
     { name: "Dawton", party: 1 },
     { name: "Marcelina (Fofa)", party: 1 },
@@ -67,17 +70,30 @@
     { name: "Edith José", party: 1 },
     { name: "Arnaldo e Esposa", party: 2 },
     { name: "Felizardo e Esposa", party: 2 },
-    { name: "Tiago", party: 1 },
+    { name: "Tiago", party: 1, confirmed: true },
     { name: "Hilário e noiva", party: 2 },
     { name: "Lundioco e Esposa", party: 2 },
-    { name: "Florência", party: 1 },
+    { name: "Florência", party: 1, confirmed: true },
     { name: "Jakson e Yola", party: 2 },
-    { name: "Júlio Jorge", party: 1 },
+    { name: "Júlio Jorge", party: 1, messageType: "amaro-parents" },
     { name: "Bia", party: 1 },
-  ];
+  ].map((guest) => ({
+    ...guest,
+    confirmed: guest.confirmed === true,
+    rsvpStatus:
+      guest.rsvpStatus === "declined"
+        ? "declined"
+        : guest.confirmed
+          ? "confirmed"
+          : "pending",
+  }));
 
+  const guests = window.AMARO_JANE_GUESTS;
   const guestGrid = document.getElementById("guest-grid");
+  if (!guestGrid) return;
+
   const searchInput = document.getElementById("guest-search");
+  const statusFilter = document.getElementById("guest-status-filter");
   const recordCount = document.getElementById("guest-record-count");
   const personCount = document.getElementById("guest-person-count");
   const listStatus = document.getElementById("list-status");
@@ -107,6 +123,14 @@
       guest.table ? ` · Mesa ${guest.table}` : ""
     }`;
 
+    const status = document.createElement("span");
+    status.className = `guest-status guest-status--${guest.rsvpStatus}`;
+    status.textContent = {
+      confirmed: "Confirmado",
+      declined: "Não poderá estar",
+      pending: "Pendente",
+    }[guest.rsvpStatus];
+
     const button = document.createElement("button");
     button.className = "copy-button";
     button.type = "button";
@@ -115,26 +139,32 @@
       '<svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"></path></svg><span>Copiar convite</span>';
     button.addEventListener("click", () => copyInvitation(guest, button));
 
-    details.append(name, party);
+    details.append(name, party, status);
     card.append(details, button);
     return card;
   }
 
   function renderGuests() {
     const searchTerm = searchInput.value.trim().toLocaleLowerCase("pt");
+    const selectedStatus = statusFilter.value;
     const matches = guests
       .map((guest, index) => ({ guest, index }))
-      .filter(({ guest }) =>
-        guest.name.toLocaleLowerCase("pt").includes(searchTerm),
+      .filter(
+        ({ guest }) =>
+          guest.name.toLocaleLowerCase("pt").includes(searchTerm) &&
+          (selectedStatus === "all" || guest.rsvpStatus === selectedStatus),
       );
 
     guestGrid.replaceChildren(
       ...matches.map(({ guest, index }) => makeCard(guest, index)),
     );
     emptyState.hidden = matches.length > 0;
-    listStatus.textContent = searchTerm
-      ? `${matches.length} ${matches.length === 1 ? "resultado" : "resultados"}`
-      : `${guests.length} convites preparados`;
+    const resultLabel = matches.length === 1 ? "convidado" : "convidados";
+    listStatus.textContent = `${matches.length} ${resultLabel}${
+      selectedStatus === "all"
+        ? ""
+        : ` · ${statusFilter.options[statusFilter.selectedIndex].text}`
+    }`;
   }
 
   function encodeGuestName(name) {
@@ -149,11 +179,44 @@
       .replace(/=+$/, "");
   }
 
+  const parentsInvitations = {
+    "amaro-parents": {
+      parents: "Amadeu Afonso e Amélia Makiesse Afonso",
+      familyMessage:
+        "o casamento do nosso querido filho, Amaro Afonso.",
+      signature: "Amadeu Afonso e Amélia Makiesse Afonso🤍",
+    },
+    "jane-parents": {
+      parents: "[Nomes dos pais da noiva]",
+      familyMessage: "o casamento da nossa querida filha, Jane.",
+      signature: "[Nomes dos pais da noiva] 🤍",
+    },
+  };
+
   function buildInvitation(guest) {
     const invitationUrl = new URL("../index.html", window.location.href);
     invitationUrl.searchParams.set("g", encodeGuestName(guest.name));
     invitationUrl.searchParams.set("guests", String(guest.party));
     if (guest.table) invitationUrl.searchParams.set("mesa", guest.table);
+
+    const parentsInvitation = parentsInvitations[guest.messageType];
+    if (parentsInvitation) {
+      return `Convite de Casamento 💍🤍
+
+Com imensa alegria e satisfação, nós, ${parentsInvitation.parents}, temos a honra de convidar V. Ex.ª a participar num dos momentos mais especiais das nossas vidas: ${parentsInvitation.familyMessage}
+
+A cerimónia terá lugar no dia *26 de Dezembro de 2026*.
+
+Será para nós uma enorme alegria contar com a sua presença e partilhar consigo este momento tão especial, marcado pelo amor, união e felicidade.
+
+💌 Consulte o convite e todos os detalhes da cerimónia através do link abaixo:
+
+🔗 ${invitationUrl.href}
+
+Com estima e consideração,
+
+${parentsInvitation.signature}`;
+    }
 
     const isCouple = guest.party === 2;
     const tableLine = guest.table
@@ -235,5 +298,6 @@ Amaro & Jane 🤍`;
   }
 
   searchInput.addEventListener("input", renderGuests);
+  statusFilter.addEventListener("change", renderGuests);
   renderGuests();
 })();
