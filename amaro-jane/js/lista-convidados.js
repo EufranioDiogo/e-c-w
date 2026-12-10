@@ -77,6 +77,7 @@
     { name: "Jakson e Yola", party: 2 },
     { name: "Júlio Jorge", party: 1, messageType: "amaro-parents" },
     { name: "Bia", party: 1 },
+    { name: "Anatólio e Esposa", party: 2 },
   ].map((guest) => ({
     ...guest,
     confirmed: guest.confirmed === true,
@@ -187,9 +188,9 @@
       signature: "Amadeu Afonso e Amélia Makiesse Afonso🤍",
     },
     "jane-parents": {
-      parents: "[Nomes dos pais da noiva]",
+      parents: "Filipe Hilário e Celestina Francisco",
       familyMessage: "o casamento da nossa querida filha, Jane.",
-      signature: "[Nomes dos pais da noiva] 🤍",
+      signature: "Filipe Hilário e Celestina Francisco🤍",
     },
   };
 
@@ -198,6 +199,28 @@
     invitationUrl.searchParams.set("g", encodeGuestName(guest.name));
     invitationUrl.searchParams.set("guests", String(guest.party));
     if (guest.table) invitationUrl.searchParams.set("mesa", guest.table);
+
+    const isCouple = guest.party === 2;
+    if (guest.confirmed) {
+      const attendance = isCouple ? "da vossa presença" : "da tua presença";
+      const celebrateWith = isCouple ? "convosco" : "contigo";
+      const officialInvite = isCouple ? "o vosso convite oficial" : "o teu convite oficial";
+      const keepInvite = isCouple ? "Guardem-no" : "Guarda-o";
+      const presentInvite = isCouple ? "apresentem-no" : "apresenta-o";
+
+      return `Que alegria! 🤍
+
+Ficámos muito felizes com a confirmação ${attendance} — vai ser tão bom celebrar este dia ${celebrateWith}! ✨
+
+Segue abaixo ${officialInvite}, para ${presentInvite} à entrada no dia do casamento:
+
+🔗 ${invitationUrl.href}
+
+${keepInvite} com carinho para terem todos os detalhes à mão.
+
+Com muito carinho,
+Amaro & Jane 💍🤍`;
+    }
 
     const parentsInvitation = parentsInvitations[guest.messageType];
     if (parentsInvitation) {
@@ -218,7 +241,6 @@ Com estima e consideração,
 ${parentsInvitation.signature}`;
     }
 
-    const isCouple = guest.party === 2;
     const tableLine = guest.table
       ? `\n${isCouple ? "Vocês ficam" : "Ficas"} na ${guest.table}.`
       : "";
