@@ -40,7 +40,7 @@
     { name: "Lucia e Barona", party: 2 },
     { name: "Agostinho e esposa", party: 2, confirmed: true },
     { name: "Osvaldo e esposa", party: 2 },
-    { name: "Gilssandro e esposa", party: 2 },
+    { name: "Gilssandro e esposa", party: 2 , confirmed: true},
     { name: "Yara e Dina", party: 2 },
     { name: "Maninha", party: 1 },
     { name: "Analtina", party: 1 },
