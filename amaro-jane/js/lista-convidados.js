@@ -72,7 +72,7 @@
     { name: "Felizardo e Esposa", party: 2 },
     { name: "Tiago", party: 1, confirmed: true },
     { name: "Hilário e noiva", party: 2 },
-    { name: "Lundioco e Esposa", party: 2 },
+    { name: "Lundioco e Esposa", party: 2, confirmed: true },
     { name: "Florência", party: 1, confirmed: true },
     { name: "Jakson e Yola", party: 2 },
     { name: "Júlio Jorge", party: 1, messageType: "amaro-parents" },
