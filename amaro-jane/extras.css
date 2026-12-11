@@ -6,7 +6,6 @@
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .34 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-
 /* Coração no selo (estava vazio) */
 
 /* Saudação personalizada no convite */
@@ -230,11 +229,20 @@
   backface-visibility:hidden;
   transition:transform 1.4s cubic-bezier(.65,0,.25,1), opacity .5s ease .9s;
 }
-.cover__half--left{ transform-origin:left center; }
-.cover__half--right{ transform-origin:right center; }
+.cover__half--left{ transform-origin:right center; }
+.cover__half--right{ transform-origin:left center; }
 .cover.is-open .cover__half--left { transform:rotateY(-105deg); opacity:0; }
 .cover.is-open .cover__half--right{ transform:rotateY(105deg);  opacity:0; }
 
+@media (max-height: 520px) {
+  .cover__content{ padding:8px; }
+  .cover__kicker{ font-size:clamp(12px,4vh,18px); margin-bottom:4px; }
+  .cover__mono{ font-size:clamp(70px,24vh,110px); margin:8px 0; }
+  .cover__date{ font-size:clamp(20px,7vh,28px); margin-top:4px; }
+  .seal{ margin-top:12px; gap:8px; }
+  .seal__ring{ width:clamp(62px,20vh,78px); height:clamp(62px,20vh,78px); }
+  .seal__label{ font-size:15px; }
+}
 
 .checkin {
   position: relative;

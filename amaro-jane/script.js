@@ -21,6 +21,26 @@ const musicBtn = document.getElementById("musicBtn");
 document.body.classList.add("is-locked");
 
 openBtn.addEventListener("click", () => {
+  if (cover.dataset.destination === "checkin") {
+    const checkin = document.getElementById("checkinInvite");
+    const guestName = document.getElementById("checkinGuestName");
+    checkin.hidden = false;
+    checkin.removeAttribute("aria-hidden");
+    cover.classList.add("is-open");
+    document.body.classList.remove("is-locked");
+    window.scrollTo(0, 0);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(
+      () => {
+        cover.classList.add("is-gone");
+        guestName.setAttribute("tabindex", "-1");
+        guestName.focus({ preventScroll: true });
+      },
+      reduce ? 50 : 1450,
+    );
+    return;
+  }
+
   Music.start();
   cover.classList.add("is-open");
   Motion.start();

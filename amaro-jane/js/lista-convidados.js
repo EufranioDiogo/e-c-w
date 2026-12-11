@@ -29,38 +29,38 @@
     { name: "Tomás Lutchamissa", party: 1, messageType: "amaro-parents" },
     { name: "Manuel Tomás", party: 1, messageType: "amaro-parents" },
     { name: "Marcolino Mabanda", party: 1, messageType: "amaro-parents" },
-    { name: "Malaquias e esposa", party: 2 },
-    { name: "Ângela e Maria de Fátima", party: 2 },
-    { name: "Carlito e esposa", party: 2 },
-    { name: "Quito e esposa", party: 2 },
-    { name: "Wilson e esposa", party: 2 },
-    { name: "Jojô e esposa", party: 2 },
-    { name: "Marussa e Aida", party: 2 },
+    { name: "Malaquias e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Ângela e Maria de Fátima", party: 2, messageType: "jane-parents" },
+    { name: "Carlito e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Quito e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Wilson e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Jojô e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Marussa e Aida", party: 2 , confirmed: true},
     { name: "Márcio e esposa", party: 2 },
     { name: "Lucia e Barona", party: 2 },
-    { name: "Agostinho e esposa", party: 2 },
+    { name: "Agostinho e esposa", party: 2, confirmed: true },
     { name: "Osvaldo e esposa", party: 2 },
     { name: "Gilssandro e esposa", party: 2 },
     { name: "Yara e Dina", party: 2 },
     { name: "Maninha", party: 1 },
     { name: "Analtina", party: 1 },
     { name: "Juelma", party: 1 },
-    { name: "Alberto e esposa", party: 2 },
-    { name: "Mira e esposa", party: 2 },
+    { name: "Alberto e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Mira e esposo", party: 2, messageType: "jane-parents" },
     { name: "Jane e esposo", party: 2 },
-    { name: "Rafael e esposa", party: 2 },
-    { name: "Emília e acompanhante", party: 2 },
-    { name: "Liliane e esposo", party: 2 },
-    { name: "Aida e esposo", party: 2 },
-    { name: "Alcides e esposa", party: 2 },
+    { name: "Rafael e esposa", party: 2, messageType: "jane-parents" },
+    { name: "Emília e acompanhante", party: 2, messageType: "jane-parents", confirmed: true },
+    { name: "Liliane e esposo", party: 2 , confirmed: true},
+    { name: "Aida e esposo", party: 2, messageType: "jane-parents" },
+    { name: "Alcides e esposa", party: 2, messageType: "jane-parents" },
     { name: "Tamara e esposo", party: 2 },
-    { name: "Sany e acompanhante", party: 2 },
+    { name: "Sany e acompanhante", party: 2, messageType: "jane-parents" },
     { name: "Vinicius e Cátia", party: 2 },
-    { name: "Téte e São", party: 2 },
-    { name: "Bebucha e Ceu", party: 2 },
-    { name: "Amélia e Santa", party: 2 },
-    { name: "Fatô e Gia", party: 2 },
-    { name: "Márcio", party: 1 },
+    { name: "Teté e São", party: 2, messageType: "jane-parents" },
+    { name: "Bebucha e Ceu", party: 2, messageType: "jane-parents" },
+    { name: "Amélia e Santa", party: 2, messageType: "jane-parents" },
+    { name: "Fatô e Gia", party: 2, messageType: "jane-parents" },
+    { name: "Márcio", party: 1, messageType: "jane-parents" },
     { name: "Hermifânia", party: 1, confirmed: true },
     { name: "Tílcia e Esposo", party: 2 },
     { name: "Dawton", party: 1 },
@@ -93,6 +93,24 @@
   const guestGrid = document.getElementById("guest-grid");
   if (!guestGrid) return;
 
+  const parentFilter = new URLSearchParams(window.location.search).get("pais");
+  const parentMessageTypes = {
+    amaro: ["amaro-parents"],
+    jane: ["jane-parents"],
+    true: ["amaro-parents", "jane-parents"],
+  }[parentFilter];
+  const parentFilterLabel = {
+    amaro: "Convites dos pais do Amaro",
+    jane: "Convites dos pais da Jane",
+    true: "Convites dos pais",
+  }[parentFilter];
+  const listedGuests = guests
+    .map((guest, index) => ({ guest, index }))
+    .filter(
+      ({ guest }) =>
+        !parentMessageTypes || parentMessageTypes.includes(guest.messageType),
+    );
+
   const searchInput = document.getElementById("guest-search");
   const statusFilter = document.getElementById("guest-status-filter");
   const recordCount = document.getElementById("guest-record-count");
@@ -102,9 +120,9 @@
   const toast = document.getElementById("copy-toast");
   let toastTimeout;
 
-  recordCount.textContent = String(guests.length);
+  recordCount.textContent = String(listedGuests.length);
   personCount.textContent = String(
-    guests.reduce((total, guest) => total + guest.party, 0),
+    listedGuests.reduce((total, { guest }) => total + guest.party, 0),
   );
 
   function makeCard(guest, index) {
@@ -148,8 +166,7 @@
   function renderGuests() {
     const searchTerm = searchInput.value.trim().toLocaleLowerCase("pt");
     const selectedStatus = statusFilter.value;
-    const matches = guests
-      .map((guest, index) => ({ guest, index }))
+    const matches = listedGuests
       .filter(
         ({ guest }) =>
           guest.name.toLocaleLowerCase("pt").includes(searchTerm) &&
@@ -162,6 +179,8 @@
     emptyState.hidden = matches.length > 0;
     const resultLabel = matches.length === 1 ? "convidado" : "convidados";
     listStatus.textContent = `${matches.length} ${resultLabel}${
+      parentFilterLabel ? ` · ${parentFilterLabel}` : ""
+    }${
       selectedStatus === "all"
         ? ""
         : ` · ${statusFilter.options[statusFilter.selectedIndex].text}`

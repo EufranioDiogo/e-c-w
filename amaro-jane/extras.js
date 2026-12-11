@@ -54,11 +54,9 @@
       tableElement.textContent = confirmedTable;
       tableElement.hidden = false;
     }
-    document.getElementById("cover").hidden = true;
+    document.getElementById("cover").dataset.destination = "checkin";
     document.getElementById("invite").hidden = true;
-    document.getElementById("checkinInvite").hidden = false;
     document.getElementById("musicBtn").hidden = true;
-    document.body.classList.remove("is-locked");
     document.title = `Convite oficial para ${confirmedGuest.name} · Amaro & Jane`;
     return;
   }
