@@ -138,7 +138,7 @@
     { name: "Josiane Priscila", party: 1 },
     { name: "Josimar Lucamba", party: 1 },
     { name: "Júlio Jorge", party: 1 },
-        { name: "Judith Miriam e Acompanhante", party: 2 },
+    { name: "Judith Miriam e Acompanhante", party: 2 },
     { name: "Kátia calombe", party: 1 },
     { name: "Kevin e Esposa", party: 2 },
     { name: "Kissima Keita", party: 1 },
@@ -221,6 +221,8 @@
     { name: "Zacarias Chipuia", party: 1 },
     { name: "Zenea Cipriano e Esposo", party: 2 },
     { name: "Zulmira Brito e Esposo", party: 2 },
+    { name: "Paulo Jacinto e Esposa", party: 2 },
+    { name: "Padre Malamba", party: 1 },
   ];
 
   const guestGrid = document.getElementById("guest-grid");
