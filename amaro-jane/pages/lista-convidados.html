@@ -32,6 +32,64 @@
           <span>pessoas</span>
         </div>
       </div>
+      <section class="confirmation-dashboard" aria-labelledby="confirmation-dashboard-title">
+        <div class="confirmation-dashboard__heading">
+          <div>
+            <p class="eyebrow">Acompanhamento das respostas</p>
+            <h2 id="confirmation-dashboard-title">Confirmações de presença</h2>
+          </div>
+        </div>
+        <div class="confirmation-dashboard__grid">
+          <article class="confirmation-card confirmation-card--confirmed">
+            <h3>Confirmaram presença</h3>
+            <p class="confirmation-card__count">
+              <strong id="confirmed-invite-count">—</strong>
+              <span>convites</span>
+            </p>
+            <p class="confirmation-card__percentage">
+              <strong id="confirmed-invite-percentage">—%</strong>
+              <span>do total</span>
+            </p>
+            <p class="confirmation-card__people" id="confirmed-people-count">— pessoas confirmadas</p>
+            <div class="confirmation-card__meter" aria-hidden="true">
+              <span id="confirmed-invite-meter"></span>
+            </div>
+          </article>
+          <article class="confirmation-card confirmation-card--pending">
+            <h3>Aguardam resposta</h3>
+            <p class="confirmation-card__count">
+              <strong id="pending-invite-count">—</strong>
+              <span>convites pendentes</span>
+            </p>
+            <p class="confirmation-card__percentage">
+              <strong id="pending-invite-percentage">—%</strong>
+              <span>do total</span>
+            </p>
+            <p class="confirmation-card__people" id="pending-people-count">— pessoas aguardam resposta</p>
+            <div class="confirmation-card__meter" aria-hidden="true">
+              <span id="pending-invite-meter"></span>
+            </div>
+          </article>
+          <article class="confirmation-card confirmation-card--declined">
+            <h3>Não poderão estar</h3>
+            <p class="confirmation-card__count">
+              <strong id="declined-invite-count">—</strong>
+              <span>convites recusados</span>
+            </p>
+            <p class="confirmation-card__percentage">
+              <strong id="declined-invite-percentage">—%</strong>
+              <span>do total</span>
+            </p>
+            <p class="confirmation-card__people" id="declined-people-count">— pessoas indisponíveis</p>
+            <div class="confirmation-card__meter" aria-hidden="true">
+              <span id="declined-invite-meter"></span>
+            </div>
+          </article>
+        </div>
+        <p class="confirmation-dashboard__note">
+          Cada convite conta como um grupo, mesmo quando inclui duas pessoas. As percentagens são calculadas sobre os convites da lista atual e respeitam o filtro de pais da URL; a pesquisa e o filtro de estado não alteram estes totais.
+        </p>
+      </section>
     </header>
 
     <section class="guest-list" aria-labelledby="guest-list-title">

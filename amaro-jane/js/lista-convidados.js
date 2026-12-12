@@ -30,7 +30,7 @@
     { name: "Manuel Tomás", party: 1, messageType: "amaro-parents" },
     { name: "Marcolino Mabanda", party: 1, messageType: "amaro-parents" },
     { name: "Malaquias e esposa", party: 2, messageType: "jane-parents" },
-    { name: "Ângela e Maria de Fátima", party: 2, messageType: "jane-parents" },
+    { name: "Ângela", party: 1, messageType: "jane-parents" },
     { name: "Carlito e esposa", party: 2, messageType: "jane-parents" },
     { name: "Quito e esposa", party: 2, messageType: "jane-parents" },
     { name: "Wilson e esposa", party: 2, messageType: "jane-parents" },
@@ -41,7 +41,7 @@
     { name: "Agostinho e esposa", party: 2, confirmed: true },
     { name: "Osvaldo e esposa", party: 2 },
     { name: "Gilssandro e esposa", party: 2 , confirmed: true},
-    { name: "Yara e Dina", party: 2 },
+    { name: "Dina", party: 1 },
     { name: "Maninha", party: 1 },
     { name: "Analtina", party: 1 },
     { name: "Juelma", party: 1 },
@@ -53,22 +53,22 @@
     { name: "Liliane e esposo", party: 2 , confirmed: true},
     { name: "Aida e esposo", party: 2, messageType: "jane-parents" },
     { name: "Alcides e esposa", party: 2, messageType: "jane-parents" },
-    { name: "Tamara e esposo", party: 2 },
+    { name: "Tamara", party: 1 },
     { name: "Sany e acompanhante", party: 2, messageType: "jane-parents" },
     { name: "Vinicius e Cátia", party: 2 },
     { name: "Teté e São", party: 2, messageType: "jane-parents" },
     { name: "Bebucha e Ceu", party: 2, messageType: "jane-parents" },
     { name: "Amélia e Santa", party: 2, messageType: "jane-parents" },
-    { name: "Fatô e Gia", party: 2, messageType: "jane-parents" },
+    { name: "São e Sambita", party: 2, messageType: "jane-parents" },
     { name: "Márcio", party: 1, messageType: "jane-parents" },
     { name: "Hermifânia", party: 1, confirmed: true },
     { name: "Tílcia e Esposo", party: 2 },
     { name: "Dawton", party: 1 },
     { name: "Marcelina (Fofa)", party: 1 },
-    { name: "Tumba Germana", party: 1 },
+    { name: "Tumba Germana", party: 1, confirmed: true},
     { name: "Wilson da Silva e noiva", party: 2 },
     { name: "Edith José", party: 1 },
-    { name: "Arnaldo e Esposa", party: 2 },
+    { name: "Arnaldo e Esposa", party: 2 , confirmed: true },
     { name: "Felizardo e Esposa", party: 2 },
     { name: "Tiago", party: 1, confirmed: true },
     { name: "Hilário e noiva", party: 2 },
@@ -78,6 +78,8 @@
     { name: "Júlio Jorge", party: 1, messageType: "amaro-parents" },
     { name: "Bia", party: 1 },
     { name: "Anatólio e Esposa", party: 2 },
+    { name: "Carlos de Fátima e Esposa", party: 2 },
+    { name: "Pascoal Bumba", party: 1 },
   ].map((guest) => ({
     ...guest,
     confirmed: guest.confirmed === true,
@@ -124,6 +126,40 @@
   personCount.textContent = String(
     listedGuests.reduce((total, { guest }) => total + guest.party, 0),
   );
+  const confirmationTotals = listedGuests.reduce(
+    (totals, { guest }) => {
+      totals[guest.rsvpStatus].invites += 1;
+      totals[guest.rsvpStatus].people += guest.party;
+      return totals;
+    },
+    {
+      confirmed: { invites: 0, people: 0 },
+      pending: { invites: 0, people: 0 },
+      declined: { invites: 0, people: 0 },
+    },
+  );
+  const totalInvites = listedGuests.length;
+
+  function updateConfirmationCard(status, peopleDescription) {
+    const totals = confirmationTotals[status];
+    const percentage = totalInvites
+      ? Math.round((totals.invites / totalInvites) * 100)
+      : 0;
+    const peopleLabel = totals.people === 1 ? "pessoa" : "pessoas";
+
+    document.getElementById(`${status}-invite-count`).textContent =
+      String(totals.invites);
+    document.getElementById(`${status}-invite-percentage`).textContent =
+      `${percentage}%`;
+    document.getElementById(`${status}-people-count`).textContent =
+      `${totals.people} ${peopleLabel} ${peopleDescription}`;
+    document.getElementById(`${status}-invite-meter`).style.width =
+      `${percentage}%`;
+  }
+
+  updateConfirmationCard("confirmed", "confirmadas");
+  updateConfirmationCard("pending", "aguardam resposta");
+  updateConfirmationCard("declined", "indisponíveis");
 
   function makeCard(guest, index) {
     const card = document.createElement("article");
