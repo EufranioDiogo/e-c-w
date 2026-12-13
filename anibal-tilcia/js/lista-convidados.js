@@ -218,7 +218,7 @@
     { name: "Wilker e Alex", party: 2 },
     { name: "Zacarias Brito e Esposa", party: 2 },
     { name: "Zacarias Chipuia", party: 1 },
-    { name: "Zacarias Chipuia", party: 1 },
+    { name: "Júlio e Esposa", party: 2 },
     { name: "Zenea Cipriano e Esposo", party: 2 },
     { name: "Zulmira Brito e Esposo", party: 2 },
     { name: "Paulo Jacinto e Esposa", party: 2 },
