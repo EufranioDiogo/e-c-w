@@ -194,7 +194,6 @@
     { name: "Ritinha e Esposo", party: 2 },
     { name: "Rosa vela Fernandes e Esposo", party: 2 },
     { name: "Rosaly e Esposo", party: 2 },
-    { name: "Rosana e Esposo", party: 2 },
     { name: "Sahyra Furtado", party: 1 },
     { name: "Samira Boavida e Esposo", party: 2 },
     { name: "Sávio Miguel", party: 1 },
