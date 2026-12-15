@@ -223,7 +223,7 @@
     { name: "Paulo Jacinto e Esposa", party: 2 },
     { name: "Padre Malamba", party: 1 },
     { name: "Cristovão Bala", party: 1 },
-    { name: "Teresa e Guilhermina", party: 2 }
+    { name: "Guilhermina da Luz", party: 2 }
   ];
 
   const guestGrid = document.getElementById("guest-grid");
