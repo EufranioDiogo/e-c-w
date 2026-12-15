@@ -77,7 +77,7 @@
     { name: "Jakson e Yola", party: 2 },
     { name: "Júlio Jorge", party: 1, messageType: "amaro-parents" },
     { name: "Bia", party: 1 },
-    { name: "Anatólio e Esposa", party: 2 },
+    { name: "Anatólio e Esposa", party: 2, confirmed: true },
     { name: "Carlos de Fátima e Esposa", party: 2 },
     { name: "Pascoal Bumba", party: 1 },
   ].map((guest) => ({
