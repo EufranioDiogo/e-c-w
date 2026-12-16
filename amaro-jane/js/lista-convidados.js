@@ -53,7 +53,7 @@
     { name: "Liliane e esposo", party: 2 , confirmed: true},
     { name: "Aida e esposo", party: 2, messageType: "jane-parents" },
     { name: "Alcides e esposa", party: 2, messageType: "jane-parents" },
-    { name: "Tamara", party: 1 },
+    { name: "Tamara", party: 1, confirmed: true },
     { name: "Sany e acompanhante", party: 2, messageType: "jane-parents" },
     { name: "Vinicius e Cátia", party: 2 },
     { name: "Teté e São", party: 2, messageType: "jane-parents" },
