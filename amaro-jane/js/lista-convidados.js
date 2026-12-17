@@ -63,7 +63,7 @@
     { name: "Márcio", party: 1, messageType: "jane-parents" },
     { name: "Hermifânia", party: 1, confirmed: true },
     { name: "Tílcia e Esposo", party: 2 },
-    { name: "Dawton", party: 1 },
+    { name: "Dawton e Esposa", party: 2 },
     { name: "Marcelina (Fofa)", party: 1, confirmed: true },
     { name: "Tumba Germana", party: 1, confirmed: true},
     { name: "Wilson da Silva e noiva", party: 2 },
