@@ -90,7 +90,12 @@
     { name: "Ivone e Felícia", party: 2 },
     { name: "Heitor e Ismane", party: 2 },
     { name: "Raimundo Bernardo", party: 1 },
-    { name: "Amiel", party: 1 },
+    { name: "Sandra Cambamba", party: 1 },
+        { name: "Leo e Meury", party: 2 },
+    { name: "Jones e Mauro", party: 2 },
+    { name: "Helena e esposo", party: 2 },
+    { name: "Miranda e esposa", party: 2 },
+
   ].map((guest) => ({
     ...guest,
     confirmed: guest.confirmed === true,
