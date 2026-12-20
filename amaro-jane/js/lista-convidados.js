@@ -35,22 +35,22 @@
     { name: "Quito e esposa", party: 2, messageType: "jane-parents" },
     { name: "Wilson e esposa", party: 2, messageType: "jane-parents" },
     { name: "Jojô e esposa", party: 2, messageType: "jane-parents" },
-    { name: "Marussa e Aida", party: 2 , confirmed: true},
+    { name: "Marussa e Aida", party: 2, confirmed: true },
     { name: "Márcio e esposa", party: 2, confirmed: true },
     { name: "Lucia e Barona", party: 2 },
     { name: "Agostinho e esposa", party: 2, confirmed: true },
     { name: "Osvaldo e esposa", party: 2 },
-    { name: "Gilssandro e esposa", party: 2 , confirmed: true},
+    { name: "Gilssandro e esposa", party: 2, confirmed: true },
     { name: "Dina", party: 1 },
     { name: "Maninha", party: 1 },
     { name: "Analtina", party: 1, confirmed: true },
-    { name: "Juelma", party: 1, confirmed: true},
+    { name: "Juelma", party: 1, confirmed: true },
     { name: "Alberto e esposa", party: 2, messageType: "jane-parents" },
     { name: "Mira e esposo", party: 2, messageType: "jane-parents" },
     { name: "Jane e esposo", party: 2 },
     { name: "Rafael e esposa", party: 2, messageType: "jane-parents" },
     { name: "Emília e acompanhante", party: 2, messageType: "jane-parents", confirmed: true },
-    { name: "Liliane e esposo", party: 2 , confirmed: true},
+    { name: "Liliane e esposo", party: 2, confirmed: true },
     { name: "Aida e esposo", party: 2, messageType: "jane-parents" },
     { name: "Alcides e esposa", party: 2, messageType: "jane-parents" },
     { name: "Tamara", party: 1, confirmed: true },
@@ -65,10 +65,10 @@
     { name: "Tílcia e Esposo", party: 2 },
     { name: "Dawton e Esposa", party: 2 },
     { name: "Marcelina (Fofa)", party: 1, confirmed: true },
-    { name: "Tumba Germana", party: 1, confirmed: true},
+    { name: "Tumba Germana", party: 1, confirmed: true },
     { name: "Wilson da Silva e noiva", party: 2 },
     { name: "Edith José", party: 1 },
-    { name: "Arnaldo e Esposa", party: 2 , confirmed: true },
+    { name: "Arnaldo e Esposa", party: 2, confirmed: true },
     { name: "Felizardo e Esposa", party: 2 },
     { name: "Tiago", party: 1, confirmed: true },
     { name: "Hilário e noiva", party: 2 },
@@ -86,15 +86,17 @@
     { name: "Zacarias e Dadinho", party: 2 },
     { name: "Délcio e Edivaldo", party: 2 },
     { name: "Clécio e Esperança", party: 2 },
-    { name: "Ruth e Joice", party: 2, confirmed: true},
+    { name: "Ruth e Joice", party: 2, confirmed: true },
     { name: "Ivone e Felícia", party: 2 },
     { name: "Heitor e Ismane", party: 2 },
     { name: "Raimundo Bernardo", party: 1 },
     { name: "Sandra Cambamba", party: 1 },
-        { name: "Leo e Meury", party: 2 },
+    { name: "Leo e Meury", party: 2 },
     { name: "Jones e Mauro", party: 2 },
     { name: "Helena e esposo", party: 2 },
     { name: "Miranda e esposa", party: 2 },
+    { name: "Matufuene Massocolo", party: 1 },
+    { name: "Maludi José", party: 1 },
 
   ].map((guest) => ({
     ...guest,
@@ -190,9 +192,8 @@
 
     const party = document.createElement("span");
     party.className = "guest-party";
-    party.textContent = `${guest.party} ${guest.party === 1 ? "pessoa" : "pessoas"} · convite ${String(index + 1).padStart(2, "0")}${
-      guest.table ? ` · Mesa ${guest.table}` : ""
-    }`;
+    party.textContent = `${guest.party} ${guest.party === 1 ? "pessoa" : "pessoas"} · convite ${String(index + 1).padStart(2, "0")}${guest.table ? ` · Mesa ${guest.table}` : ""
+      }`;
 
     const status = document.createElement("span");
     status.className = `guest-status guest-status--${guest.rsvpStatus}`;
@@ -230,13 +231,11 @@
     );
     emptyState.hidden = matches.length > 0;
     const resultLabel = matches.length === 1 ? "convidado" : "convidados";
-    listStatus.textContent = `${matches.length} ${resultLabel}${
-      parentFilterLabel ? ` · ${parentFilterLabel}` : ""
-    }${
-      selectedStatus === "all"
+    listStatus.textContent = `${matches.length} ${resultLabel}${parentFilterLabel ? ` · ${parentFilterLabel}` : ""
+      }${selectedStatus === "all"
         ? ""
         : ` · ${statusFilter.options[statusFilter.selectedIndex].text}`
-    }`;
+      }`;
   }
 
   function encodeGuestName(name) {
