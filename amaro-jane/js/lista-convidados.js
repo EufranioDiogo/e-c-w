@@ -95,9 +95,13 @@
     { name: "Jones e Mauro", party: 2 },
     { name: "Helena e esposo", party: 2 },
     { name: "Miranda e esposa", party: 2 },
-    { name: "Matufuene Massocolo", party: 1 },
+    { name: "Matufuene Massocolo", party: 1, confirmed: true },
     { name: "Maludi José", party: 1 },
-
+{ name: "Eduardo e Esposa", party: 2 },
+{ name: "Geovany", party: 1 },
+{ name: "Mona", party: 1 },
+{ name: "Dorivaldo", party: 1 },
+{ name: "Jonato e Esposa", party: 2 },
   ].map((guest) => ({
     ...guest,
     confirmed: guest.confirmed === true,
